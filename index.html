@@ -18,6 +18,10 @@
             padding: 10px;
         }
 
+        * {
+            box-sizing: border-box;
+        }
+
         .radio-unit {
             background: #2c2c2c;
             width: 100%;
@@ -26,6 +30,35 @@
             border-radius: 15px;
             box-shadow: 0 15px 35px rgba(0,0,0,0.7);
             border: 2px solid #444;
+        }
+
+        /* Tata letak utama: portrait tetap vertikal seperti tampilan awal */
+        .radio-main {
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Dalam landscape, layar di kiri dan tombol di kanan */
+        @media screen and (orientation: landscape) and (min-width: 560px) {
+            body {
+                align-items: flex-start;
+            }
+
+            .radio-unit {
+                max-width: 900px;
+            }
+
+            .radio-main {
+                display: grid;
+                grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.85fr);
+                align-items: start;
+                gap: 20px;
+            }
+
+            .lcd-container,
+            .btn-grid {
+                margin-bottom: 0;
+            }
         }
 
         .branding {
@@ -279,6 +312,7 @@
 <div class="radio-unit">
     <div class="branding">DAMAR POCKET</div>
 
+    <div class="radio-main">
     <div class="lcd-container">
         <div class="lcd-screen" id="virtualScreen">
             <div id="volumeOverlay">
@@ -336,6 +370,7 @@
         <button class="btn" onclick="adjustVol(0.1)">Volume +</button>
         <button class="btn btn-fav-toggle" id="favToggleBtn" onclick="toggleFavorite()">Fav</button>
         <button class="btn" onclick="toggleLamp()">Lamp</button>
+    </div>
     </div>
 
     <div class="playlist-box" id="playlist"></div>
